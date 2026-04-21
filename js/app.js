@@ -16,20 +16,20 @@ particlesJS('particles-js',
   {
   "particles": {
     "number": {
-      "value": 20,
+      "value": 36,
       "density": {
-        "enable": false,
-        "value_area": 5000
+        "enable": true,
+        "value_area": 1200
       }
     },
     "color": {
-      "value": "#FFAC00"
+      "value": ["#ff9f43", "#73e0d1", "#61a2ff"]
     },
     "shape": {
       "type": "circle",
       "stroke": {
         "width": 0,
-        "color": "#FFAC00"
+        "color": "#ff9f43"
       },
       "polygon": {
         "nb_sides": 3
@@ -41,35 +41,35 @@ particlesJS('particles-js',
       }
     },
     "opacity": {
-      "value": 0.5,
-      "random": false,
+      "value": 0.45,
+      "random": true,
       "anim": {
-        "enable": false,
-        "speed": 1,
-        "opacity_min": 0.1,
+        "enable": true,
+        "speed": 0.8,
+        "opacity_min": 0.18,
         "sync": false
       }
     },
     "size": {
-      "value": 3,
+      "value": 4,
       "random": true,
       "anim": {
-        "enable": false,
-        "speed": 40,
-        "size_min": 0.1,
+        "enable": true,
+        "speed": 2.5,
+        "size_min": 1.5,
         "sync": false
       }
     },
     "line_linked": {
       "enable": true,
-      "distance": 150,
-      "color": "#FFAC00",
-      "opacity": 0.4,
+      "distance": 140,
+      "color": "#73e0d1",
+      "opacity": 0.22,
       "width": 1
     },
     "move": {
       "enable": true,
-      "speed": 1,
+      "speed": 1.6,
       "direction": "none",
       "random": true,
       "straight": false,
@@ -87,26 +87,20 @@ particlesJS('particles-js',
     "events": {
       "onhover": {
         "enable": true,
-        "mode": "grab"
+        "mode": "bubble"
       },
       "onclick": {
-        "enable": false,
+        "enable": true,
         "mode": "push"
       },
       "resize": true
     },
     "modes": {
-      "grab": {
-        "distance": 100,
-        "line_linked": {
-          "opacity": 1
-        }
-      },
       "bubble": {
-        "distance": 400,
-        "size": 40,
+        "distance": 180,
+        "size": 7,
         "duration": 2,
-        "opacity": 8,
+        "opacity": 0.9,
         "speed": 3
       },
       "repulse": {
@@ -114,7 +108,7 @@ particlesJS('particles-js',
         "duration": 0.4
       },
       "push": {
-        "particles_nb": 4
+        "particles_nb": 3
       },
       "remove": {
         "particles_nb": 2

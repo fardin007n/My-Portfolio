@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Fardin photo favicon">
+  <defs>
+    <clipPath id="photoClip">
+      <rect x="4" y="4" width="56" height="56" rx="16" ry="16" />
+    </clipPath>
+    <linearGradient id="photoBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9fe6c3" />
+      <stop offset="100%" stop-color="#7aa2ff" />
+    </linearGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="18" fill="#101a29" />
+  <image href="mypic.jpg" x="4" y="4" width="56" height="56" preserveAspectRatio="xMidYMid slice" clip-path="url(#photoClip)" />
+  <rect x="4" y="4" width="56" height="56" rx="16" ry="16" fill="none" stroke="url(#photoBorder)" stroke-width="2.5" />
+</svg>

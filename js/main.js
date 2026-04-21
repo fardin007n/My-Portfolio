@@ -440,3 +440,75 @@ $(function() {
 
 });
 
+(function() {
+  var form = document.getElementById('contact-form');
+  if (!form) {
+    return;
+  }
+
+  var statusBox = document.getElementById('contact-form-status');
+  var submitButton = form.querySelector('.contact-submit');
+  var submitText = form.querySelector('.contact-submit-text');
+  var defaultButtonText = submitText ? submitText.textContent : '';
+  var params = new URLSearchParams(window.location.search);
+
+  function showStatus(message, type) {
+    if (!statusBox) {
+      return;
+    }
+
+    statusBox.textContent = message;
+    statusBox.className = 'contact-form-status is-visible ' + (type === 'error' ? 'is-error' : 'is-success');
+  }
+
+  if (params.get('submitted') === 'true') {
+    showStatus('Message sent successfully. I will get back to you soon.', 'success');
+    form.reset();
+
+    if (window.history.replaceState) {
+      var cleanUrl = window.location.pathname + window.location.hash;
+      window.history.replaceState({}, document.title, cleanUrl);
+    }
+  }
+
+  if (window.location.protocol === 'file:') {
+    showStatus('Form works only through a local server or live website. Open this project with Live Server or another local server, then try again.', 'error');
+  }
+
+  form.addEventListener('submit', function(event) {
+    if (window.location.protocol === 'file:') {
+      event.preventDefault();
+      showStatus('FormSubmit cannot send from a file-opened page. Run the site on http://localhost or deploy it, then submit again.', 'error');
+      return;
+    }
+
+    var honeyField = form.querySelector('input[name="_honey"]');
+    if (honeyField && honeyField.value) {
+      event.preventDefault();
+      showStatus('Submission blocked. Please refresh the page and try again.', 'error');
+      return;
+    }
+
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.classList.add('is-sending');
+    }
+
+    if (submitText) {
+      submitText.textContent = 'Sending...';
+    }
+
+    showStatus('Sending your message...', 'success');
+
+    window.setTimeout(function() {
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.classList.remove('is-sending');
+      }
+
+      if (submitText) {
+        submitText.textContent = defaultButtonText;
+      }
+    }, 8000);
+  });
+})();
