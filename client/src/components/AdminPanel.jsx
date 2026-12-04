@@ -69,6 +69,29 @@ export default function AdminPanel({ portfolioData, setPortfolioData, onLogout }
     }
   }
 
+  const handleResumeUpload = (e) => {
+    const file = e.target.files[0]
+    if (!file) return
+
+    setResumeUploading(true)
+    const reader = new FileReader()
+    reader.onload = (uploadEvent) => {
+      const base64Url = uploadEvent.target.result
+      setPortfolioData({
+        ...portfolioData,
+        hero: { ...portfolioData.hero, resumeUrl: base64Url }
+      })
+      setResumeUploading(false)
+      alert("Resume uploaded successfully! Click 'Save All Changes' to save.")
+    }
+    reader.onerror = (err) => {
+      console.error(err)
+      setResumeUploading(false)
+      alert("Error reading file.")
+    }
+    reader.readAsDataURL(file)
+  }
+
   // Direct Cloudinary Auto-Upload for Resume PDF/Document using raw endpoint
   const handleResumeUpload = async (e) => {
     const file = e.target.files[0]
