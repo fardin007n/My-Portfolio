@@ -81,7 +81,7 @@ export default function AdminPanel({ portfolioData, setPortfolioData, onLogout }
 
     try {
       // Using /raw/upload/ for PDFs so they open/download reliably without rendering issues
-      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/raw/upload`, {
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, {
         method: "POST",
         body: formData
       })
