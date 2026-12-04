@@ -58,7 +58,7 @@ export default function Hero({ data }) {
               <a href="#projects" className="btn-outline-custom" style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "rgba(22, 32, 50, 0.7)", backdropFilter: "blur(10px)", color: "#fff", border: "1px solid rgba(56, 189, 248, 0.3)", padding: "0.9rem 2.2rem", borderRadius: "14px", fontWeight: 600, transition: "all 0.3s ease" }}>
                 View Work
               </a>
-              <a href={data.resumeUrl || "/assets/resume.pdf"} target="_blank" rel="noopener noreferrer" className="btn-outline-custom" style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "rgba(22, 32, 50, 0.7)", backdropFilter: "blur(10px)", color: "#fff", border: "1px solid rgba(168, 85, 247, 0.3)", padding: "0.9rem 2.2rem", borderRadius: "14px", fontWeight: 600, transition: "all 0.3s ease" }}>
+              <a href={data.resumeUrl || "/assets/resume.pdf"} target="_blank" rel="noopener noreferrer" download="Fardin-Ahmad-Resume.pdf" className="btn-outline-custom" style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "rgba(22, 32, 50, 0.7)", backdropFilter: "blur(10px)", color: "#fff", border: "1px solid rgba(168, 85, 247, 0.3)", padding: "0.9rem 2.2rem", borderRadius: "14px", fontWeight: 600, transition: "all 0.3s ease" }}>
                 <FileText size={18} /> Resume
               </a>
             </div>
