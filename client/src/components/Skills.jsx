@@ -29,7 +29,7 @@ export default function Skills({ data }) {
     <section id="skills" className="section skills-section" style={{ position: "relative", overflow: "hidden", padding: "5.5rem 2rem" }}>
       <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)", width: "550px", height: "550px", background: "radial-gradient(circle, rgba(14,165,233,0.07) 0%, transparent 70%)", filter: "blur(80px)", pointerEvents: "none" }}></div>
 
-      <div className="container" style={{ position: "relative", zIndex: 2, maxWidth: "1250px" }}>
+      <div className="container" style={{ position: "relative", zIndex: 2 }}>
         <div className="section-header" style={{ marginBottom: "3.5rem" }}>
           <span className="section-kicker" style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "0.82rem" }}>
             <Cpu size={14} /> Expertise & Stack

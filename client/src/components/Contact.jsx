@@ -12,7 +12,7 @@ export default function Contact() {
     <section id="contact" className="section" style={{ padding: "4rem 2rem", position: "relative" }}>
       <div style={{ position: "absolute", bottom: "10%", right: "10%", width: "400px", height: "400px", background: "radial-gradient(circle, rgba(14,165,233,0.05) 0%, transparent 70%)", filter: "blur(80px)", pointerEvents: "none" }}></div>
 
-      <div className="container" style={{ maxWidth: "1050px" }}>
+      <div className="container">
         <div className="section-header" style={{ marginBottom: "2.5rem" }}>
           <span className="section-kicker" style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "0.78rem" }}>
             <MessageSquare size={13} /> Get In Touch
