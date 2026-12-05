@@ -69,33 +69,17 @@ export default function AdminPanel({ portfolioData, setPortfolioData, onLogout }
     }
   }
 
-  const handleResumeUpload = (e) => {
-    const file = e.target.files[0]
-    if (!file) return
-
-    setResumeUploading(true)
-    const reader = new FileReader()
-    reader.onload = (uploadEvent) => {
-      const base64Url = uploadEvent.target.result
-      setPortfolioData({
-        ...portfolioData,
-        hero: { ...portfolioData.hero, resumeUrl: base64Url }
-      })
-      setResumeUploading(false)
-      alert("Resume uploaded successfully! Click 'Save All Changes' to save.")
-    }
-    reader.onerror = (err) => {
-      console.error(err)
-      setResumeUploading(false)
-      alert("Error reading file.")
-    }
-    reader.readAsDataURL(file)
-  }
-
-  // Direct Cloudinary Auto-Upload for Resume PDF/Document using raw endpoint
+  // Upload PDFs as Cloudinary image assets. This is Cloudinary's delivery type
+  // for browser-viewable PDFs; storing a data URL in localStorage is unreliable.
   const handleResumeUpload = async (e) => {
     const file = e.target.files[0]
     if (!file) return
+
+    if (file.type !== "application/pdf") {
+      alert("Please select a PDF file. Word documents cannot be previewed as a PDF.")
+      e.target.value = ""
+      return
+    }
 
     setResumeUploading(true)
     const formData = new FormData()
@@ -103,26 +87,27 @@ export default function AdminPanel({ portfolioData, setPortfolioData, onLogout }
     formData.append("upload_preset", UPLOAD_PRESET)
 
     try {
-      // Using /raw/upload/ for PDFs so they open/download reliably without rendering issues
       const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, {
         method: "POST",
         body: formData
       })
       const data = await res.json()
-      if (data.secure_url) {
-        setPortfolioData({
-          ...portfolioData,
-          hero: { ...portfolioData.hero, resumeUrl: data.secure_url }
-        })
-        alert("Resume uploaded successfully to Cloudinary!")
-      } else {
-        alert("Resume upload failed.")
+
+      if (!res.ok || !data.secure_url) {
+        throw new Error(data.error?.message || "Cloudinary did not return a file URL.")
       }
+
+      setPortfolioData({
+        ...portfolioData,
+        hero: { ...portfolioData.hero, resumeUrl: data.secure_url }
+      })
+      alert("Resume uploaded to Cloudinary. Click 'Save All Changes' to publish it.")
     } catch (err) {
       console.error(err)
-      alert("Error uploading resume document.")
+      alert(`Resume upload failed: ${err.message}`)
     } finally {
       setResumeUploading(false)
+      e.target.value = ""
     }
   }
 
@@ -498,7 +483,7 @@ export default function AdminPanel({ portfolioData, setPortfolioData, onLogout }
             </div>
 
             <div>
-              <label style={{ display: "block", fontSize: "0.9rem", color: "#94a3b8", marginBottom: "0.5rem" }}>Resume Document (PDF/Doc Auto-upload to Cloudinary)</label>
+              <label style={{ display: "block", fontSize: "0.9rem", color: "#94a3b8", marginBottom: "0.5rem" }}>Resume Document (PDF auto-upload to Cloudinary)</label>
               <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
                 <input
                   type="text"
@@ -523,7 +508,7 @@ export default function AdminPanel({ portfolioData, setPortfolioData, onLogout }
                 }}>
                   {resumeUploading ? <Loader2 className="animate-spin" size={18} /> : <FileText size={18} />}
                   {resumeUploading ? "Uploading Resume..." : "Upload Resume PDF"}
-                  <input type="file" accept=".pdf,.doc,.docx" onChange={handleResumeUpload} style={{ display: "none" }} />
+                  <input type="file" accept="application/pdf,.pdf" onChange={handleResumeUpload} style={{ display: "none" }} />
                 </label>
               </div>
             </div>
