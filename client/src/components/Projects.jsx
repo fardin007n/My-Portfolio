@@ -14,15 +14,19 @@ export default function Projects({ data }) {
           {data.map((proj, idx) => (
             <article key={idx} className="project-card-v2">
               <div className="project-preview">
-                <div className="preview-window">
-                  <div className="preview-browser">
-                    <span></span><span></span><span></span>
+                {proj.image ? (
+                  <img className="project-image" src={proj.image} alt={`${proj.title} project preview`} />
+                ) : (
+                  <div className="preview-window">
+                    <div className="preview-browser">
+                      <span></span><span></span><span></span>
+                    </div>
+                    <div className="preview-layout">
+                      <div className="preview-bar short"></div>
+                      <div className="preview-bar"></div>
+                    </div>
                   </div>
-                  <div className="preview-layout">
-                    <div className="preview-bar short"></div>
-                    <div className="preview-bar"></div>
-                  </div>
-                </div>
+                )}
               </div>
               <div className="project-body-v2">
                 <h3>{proj.title}</h3>
