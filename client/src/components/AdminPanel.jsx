@@ -13,6 +13,7 @@ export default function AdminPanel({ portfolioData, setPortfolioData, onLogout }
   const [modalType, setModalType] = useState("") // "skill", "project", "experience"
   const [selectedCatIdx, setSelectedCatIdx] = useState(0)
   const [editingProjIdx, setEditingProjIdx] = useState(null)
+  const [editingExpIdx, setEditingExpIdx] = useState(null)
 
   // Form states
   const [formInput, setFormInput] = useState({
@@ -157,6 +158,7 @@ export default function AdminPanel({ portfolioData, setPortfolioData, onLogout }
     setModalType(type)
     setSelectedCatIdx(catIdx)
     setEditingProjIdx(null)
+    setEditingExpIdx(null)
     setFormInput({
       name: "",
       mark: "",
@@ -176,6 +178,7 @@ export default function AdminPanel({ portfolioData, setPortfolioData, onLogout }
   const openEditProjectModal = (proj, idx) => {
     setModalType("project")
     setEditingProjIdx(idx)
+    setEditingExpIdx(null)
     setFormInput({
       name: "",
       mark: "",
@@ -192,6 +195,26 @@ export default function AdminPanel({ portfolioData, setPortfolioData, onLogout }
     setIsModalOpen(true)
   }
 
+  const openEditExperienceModal = (exp, idx) => {
+    setModalType("experience")
+    setEditingExpIdx(idx)
+    setEditingProjIdx(null)
+    setFormInput({
+      name: "",
+      mark: "",
+      title: "",
+      description: exp.description || "",
+      tags: Array.isArray(exp.tags) ? exp.tags.join(", ") : (exp.tags || ""),
+      liveUrl: "",
+      codeUrl: "",
+      image: "",
+      role: exp.role || "",
+      company: exp.company || "",
+      date: exp.date || ""
+    })
+    setIsModalOpen(true)
+  }
+
   const handleMoveProject = (index, direction) => {
     const newIdx = direction === "up" ? index - 1 : index + 1
     if (newIdx < 0 || newIdx >= portfolioData.projects.length) return
@@ -200,6 +223,16 @@ export default function AdminPanel({ portfolioData, setPortfolioData, onLogout }
     updated[index] = updated[newIdx]
     updated[newIdx] = temp
     setPortfolioData({ ...portfolioData, projects: updated })
+  }
+
+  const handleMoveExperience = (index, direction) => {
+    const newIdx = direction === "up" ? index - 1 : index + 1
+    if (newIdx < 0 || newIdx >= portfolioData.experience.length) return
+    const updated = [...portfolioData.experience]
+    const temp = updated[index]
+    updated[index] = updated[newIdx]
+    updated[newIdx] = temp
+    setPortfolioData({ ...portfolioData, experience: updated })
   }
 
   const handleFormSubmit = (e) => {
@@ -237,17 +270,26 @@ export default function AdminPanel({ portfolioData, setPortfolioData, onLogout }
       }
     } else if (modalType === "experience") {
       if (!formInput.role || !formInput.company) return
-      const newExp = {
+      const expData = {
         role: formInput.role,
         company: formInput.company,
         date: formInput.date || "Present",
         description: formInput.description || "",
         tags: formInput.tags ? formInput.tags.split(",").map(t => t.trim()) : ["React"]
       }
-      setPortfolioData({
-        ...portfolioData,
-        experience: [newExp, ...portfolioData.experience]
-      })
+      if (editingExpIdx !== null) {
+        const updated = [...portfolioData.experience]
+        updated[editingExpIdx] = expData
+        setPortfolioData({
+          ...portfolioData,
+          experience: updated
+        })
+      } else {
+        setPortfolioData({
+          ...portfolioData,
+          experience: [expData, ...portfolioData.experience]
+        })
+      }
     }
     setIsModalOpen(false)
   }
@@ -795,26 +837,85 @@ export default function AdminPanel({ portfolioData, setPortfolioData, onLogout }
                       ))}
                     </div>
                   </div>
-                  <button
-                    onClick={() => {
-                      const updated = portfolioData.experience.filter((_, i) => i !== idx)
-                      setPortfolioData({ ...portfolioData, experience: updated })
-                    }}
-                    style={{
-                      background: "rgba(239, 68, 68, 0.15)",
-                      color: "#ef4444",
-                      border: "1px solid rgba(239, 68, 68, 0.3)",
-                      padding: "0.6rem 1rem",
-                      borderRadius: "10px",
-                      cursor: "pointer",
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "0.5rem",
-                      fontWeight: 600
-                    }}
-                  >
-                    <Trash2 size={16} /> Delete
-                  </button>
+                  <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", justifyContent: "flex-end" }}>
+                    {idx > 0 && (
+                      <button
+                        onClick={() => handleMoveExperience(idx, "up")}
+                        title="Move Up"
+                        style={{
+                          background: "rgba(245, 158, 11, 0.15)",
+                          color: "#f59e0b",
+                          border: "1px solid rgba(245, 158, 11, 0.3)",
+                          padding: "0.6rem 0.8rem",
+                          borderRadius: "10px",
+                          cursor: "pointer",
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "0.3rem",
+                          fontWeight: 600
+                        }}
+                      >
+                        <ArrowUp size={16} />
+                      </button>
+                    )}
+                    {idx < portfolioData.experience.length - 1 && (
+                      <button
+                        onClick={() => handleMoveExperience(idx, "down")}
+                        title="Move Down"
+                        style={{
+                          background: "rgba(245, 158, 11, 0.15)",
+                          color: "#f59e0b",
+                          border: "1px solid rgba(245, 158, 11, 0.3)",
+                          padding: "0.6rem 0.8rem",
+                          borderRadius: "10px",
+                          cursor: "pointer",
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "0.3rem",
+                          fontWeight: 600
+                        }}
+                      >
+                        <ArrowDown size={16} />
+                      </button>
+                    )}
+                    <button
+                      onClick={() => openEditExperienceModal(exp, idx)}
+                      style={{
+                        background: "rgba(59, 130, 246, 0.15)",
+                        color: "#60a5fa",
+                        border: "1px solid rgba(59, 130, 246, 0.3)",
+                        padding: "0.6rem 1rem",
+                        borderRadius: "10px",
+                        cursor: "pointer",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.5rem",
+                        fontWeight: 600
+                      }}
+                    >
+                      <Pencil size={16} /> Edit
+                    </button>
+                    <button
+                      onClick={() => {
+                        const updated = portfolioData.experience.filter((_, i) => i !== idx)
+                        setPortfolioData({ ...portfolioData, experience: updated })
+                      }}
+                      style={{
+                        background: "rgba(239, 68, 68, 0.15)",
+                        color: "#ef4444",
+                        border: "1px solid rgba(239, 68, 68, 0.3)",
+                        padding: "0.6rem 1rem",
+                        borderRadius: "10px",
+                        cursor: "pointer",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.5rem",
+                        fontWeight: 600
+                      }}
+                    >
+                      <Trash2 size={16} /> Delete
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -865,7 +966,7 @@ export default function AdminPanel({ portfolioData, setPortfolioData, onLogout }
             </button>
 
             <h2 style={{ fontFamily: "var(--font-display)", fontSize: "1.5rem", marginBottom: "1.5rem", textTransform: "capitalize" }}>
-              {editingProjIdx !== null ? "Edit Project" : `Add New ${modalType}`}
+              {editingProjIdx !== null ? "Edit Project" : editingExpIdx !== null ? "Edit Experience" : `Add New ${modalType}`}
             </h2>
 
             <form onSubmit={handleFormSubmit} style={{ display: "flex", flexDirection: "column", gap: "1.2rem" }}>
@@ -1066,7 +1167,7 @@ export default function AdminPanel({ portfolioData, setPortfolioData, onLogout }
                     cursor: "pointer"
                   }}
                 >
-                  {editingProjIdx !== null ? "Update Project" : "Add Now"}
+                  {editingProjIdx !== null ? "Update Project" : editingExpIdx !== null ? "Update Experience" : "Add Now"}
                 </button>
               </div>
             </form>
