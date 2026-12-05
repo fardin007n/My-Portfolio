@@ -1,5 +1,5 @@
 import React, { useState } from "react"
-import { Lock, LogOut, LayoutDashboard, User, Code2, Briefcase, FolderGit2, Save, Plus, Trash2, CheckCircle2, ShieldCheck, Eye, X, Upload, Loader2, Image as ImageIcon, FileText } from "lucide-react"
+import { Lock, LogOut, LayoutDashboard, User, Code2, Briefcase, FolderGit2, Save, Plus, Trash2, CheckCircle2, ShieldCheck, Eye, X, Upload, Loader2, Image as ImageIcon, FileText, Pencil, ArrowUp, ArrowDown } from "lucide-react"
 
 export default function AdminPanel({ portfolioData, setPortfolioData, onLogout }) {
   const [activeTab, setActiveTab] = useState("hero")
@@ -12,6 +12,7 @@ export default function AdminPanel({ portfolioData, setPortfolioData, onLogout }
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [modalType, setModalType] = useState("") // "skill", "project", "experience"
   const [selectedCatIdx, setSelectedCatIdx] = useState(0)
+  const [editingProjIdx, setEditingProjIdx] = useState(null)
 
   // Form states
   const [formInput, setFormInput] = useState({
@@ -155,6 +156,7 @@ export default function AdminPanel({ portfolioData, setPortfolioData, onLogout }
   const openAddModal = (type, catIdx = 0) => {
     setModalType(type)
     setSelectedCatIdx(catIdx)
+    setEditingProjIdx(null)
     setFormInput({
       name: "",
       mark: "",
@@ -171,19 +173,48 @@ export default function AdminPanel({ portfolioData, setPortfolioData, onLogout }
     setIsModalOpen(true)
   }
 
+  const openEditProjectModal = (proj, idx) => {
+    setModalType("project")
+    setEditingProjIdx(idx)
+    setFormInput({
+      name: "",
+      mark: "",
+      title: proj.title || "",
+      description: proj.description || "",
+      tags: Array.isArray(proj.tags) ? proj.tags.join(", ") : (proj.tags || ""),
+      liveUrl: proj.liveUrl || "",
+      codeUrl: proj.codeUrl || "",
+      image: proj.image || "",
+      role: "",
+      company: "",
+      date: ""
+    })
+    setIsModalOpen(true)
+  }
+
+  const handleMoveProject = (index, direction) => {
+    const newIdx = direction === "up" ? index - 1 : index + 1
+    if (newIdx < 0 || newIdx >= portfolioData.projects.length) return
+    const updated = [...portfolioData.projects]
+    const temp = updated[index]
+    updated[index] = updated[newIdx]
+    updated[newIdx] = temp
+    setPortfolioData({ ...portfolioData, projects: updated })
+  }
+
   const handleFormSubmit = (e) => {
     e.preventDefault()
     if (modalType === "skill") {
       if (!formInput.name || !formInput.mark) return
       const updated = [...portfolioData.skills]
-      updated[catIdx].items.push({
+      updated[selectedCatIdx].items.push({
         mark: formInput.mark.toUpperCase(),
         name: formInput.name
       })
       setPortfolioData({ ...portfolioData, skills: updated })
     } else if (modalType === "project") {
       if (!formInput.title || !formInput.description) return
-      const newProj = {
+      const projData = {
         title: formInput.title,
         description: formInput.description,
         tags: formInput.tags ? formInput.tags.split(",").map(t => t.trim()) : ["React"],
@@ -191,10 +222,19 @@ export default function AdminPanel({ portfolioData, setPortfolioData, onLogout }
         codeUrl: formInput.codeUrl || "#",
         image: formInput.image || ""
       }
-      setPortfolioData({
-        ...portfolioData,
-        projects: [newProj, ...portfolioData.projects]
-      })
+      if (editingProjIdx !== null) {
+        const updated = [...portfolioData.projects]
+        updated[editingProjIdx] = projData
+        setPortfolioData({
+          ...portfolioData,
+          projects: updated
+        })
+      } else {
+        setPortfolioData({
+          ...portfolioData,
+          projects: [projData, ...portfolioData.projects]
+        })
+      }
     } else if (modalType === "experience") {
       if (!formInput.role || !formInput.company) return
       const newExp = {
@@ -635,26 +675,85 @@ export default function AdminPanel({ portfolioData, setPortfolioData, onLogout }
                       </div>
                     </div>
                   </div>
-                  <button
-                    onClick={() => {
-                      const updated = portfolioData.projects.filter((_, i) => i !== idx)
-                      setPortfolioData({ ...portfolioData, projects: updated })
-                    }}
-                    style={{
-                      background: "rgba(239, 68, 68, 0.15)",
-                      color: "#ef4444",
-                      border: "1px solid rgba(239, 68, 68, 0.3)",
-                      padding: "0.6rem 1rem",
-                      borderRadius: "10px",
-                      cursor: "pointer",
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "0.5rem",
-                      fontWeight: 600
-                    }}
-                  >
-                    <Trash2 size={16} /> Delete
-                  </button>
+                  <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", justifyContent: "flex-end" }}>
+                    {idx > 0 && (
+                      <button
+                        onClick={() => handleMoveProject(idx, "up")}
+                        title="Move Up"
+                        style={{
+                          background: "rgba(245, 158, 11, 0.15)",
+                          color: "#f59e0b",
+                          border: "1px solid rgba(245, 158, 11, 0.3)",
+                          padding: "0.6rem 0.8rem",
+                          borderRadius: "10px",
+                          cursor: "pointer",
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "0.3rem",
+                          fontWeight: 600
+                        }}
+                      >
+                        <ArrowUp size={16} />
+                      </button>
+                    )}
+                    {idx < portfolioData.projects.length - 1 && (
+                      <button
+                        onClick={() => handleMoveProject(idx, "down")}
+                        title="Move Down"
+                        style={{
+                          background: "rgba(245, 158, 11, 0.15)",
+                          color: "#f59e0b",
+                          border: "1px solid rgba(245, 158, 11, 0.3)",
+                          padding: "0.6rem 0.8rem",
+                          borderRadius: "10px",
+                          cursor: "pointer",
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "0.3rem",
+                          fontWeight: 600
+                        }}
+                      >
+                        <ArrowDown size={16} />
+                      </button>
+                    )}
+                    <button
+                      onClick={() => openEditProjectModal(proj, idx)}
+                      style={{
+                        background: "rgba(59, 130, 246, 0.15)",
+                        color: "#60a5fa",
+                        border: "1px solid rgba(59, 130, 246, 0.3)",
+                        padding: "0.6rem 1rem",
+                        borderRadius: "10px",
+                        cursor: "pointer",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.5rem",
+                        fontWeight: 600
+                      }}
+                    >
+                      <Pencil size={16} /> Edit
+                    </button>
+                    <button
+                      onClick={() => {
+                        const updated = portfolioData.projects.filter((_, i) => i !== idx)
+                        setPortfolioData({ ...portfolioData, projects: updated })
+                      }}
+                      style={{
+                        background: "rgba(239, 68, 68, 0.15)",
+                        color: "#ef4444",
+                        border: "1px solid rgba(239, 68, 68, 0.3)",
+                        padding: "0.6rem 1rem",
+                        borderRadius: "10px",
+                        cursor: "pointer",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.5rem",
+                        fontWeight: 600
+                      }}
+                    >
+                      <Trash2 size={16} /> Delete
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -766,7 +865,7 @@ export default function AdminPanel({ portfolioData, setPortfolioData, onLogout }
             </button>
 
             <h2 style={{ fontFamily: "var(--font-display)", fontSize: "1.5rem", marginBottom: "1.5rem", textTransform: "capitalize" }}>
-              Add New {modalType}
+              {editingProjIdx !== null ? "Edit Project" : `Add New ${modalType}`}
             </h2>
 
             <form onSubmit={handleFormSubmit} style={{ display: "flex", flexDirection: "column", gap: "1.2rem" }}>
@@ -967,7 +1066,7 @@ export default function AdminPanel({ portfolioData, setPortfolioData, onLogout }
                     cursor: "pointer"
                   }}
                 >
-                  Add Now
+                  {editingProjIdx !== null ? "Update Project" : "Add Now"}
                 </button>
               </div>
             </form>
