@@ -566,8 +566,8 @@ button {
   transition: var(--transition);
   display: flex;
   flex-direction: column;
-  /* Keep a single project card visually balanced and use the available viewport. */
-  min-height: calc(100vh - 16rem);
+  /* Let a single card reach the bottom of a desktop viewport instead of leaving a gap. */
+  min-height: 820px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.3);
 }
 
