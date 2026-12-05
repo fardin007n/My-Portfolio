@@ -577,11 +577,11 @@ button {
 
 .project-preview {
   background: #0f172a;
-  padding: 2.2rem;
+  padding: 1.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 220px;
+  min-height: 170px;
   border-bottom: 1px solid var(--border-color);
   position: relative;
   overflow: hidden;
@@ -613,7 +613,7 @@ button {
 .preview-browser span:nth-child(3) { background: #10b981; }
 
 .preview-layout {
-  padding: 1.8rem;
+  padding: 1.25rem;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -631,7 +631,7 @@ button {
 }
 
 .project-body-v2 {
-  padding: 2.5rem;
+  padding: 1.8rem 2.5rem;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
@@ -640,13 +640,13 @@ button {
 .project-body-v2 h3 {
   font-family: var(--font-display);
   font-size: 1.5rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.7rem;
 }
 
 .project-body-v2 p {
   color: var(--text-muted);
   font-size: 0.98rem;
-  margin-bottom: 1.8rem;
+  margin-bottom: 1.15rem;
   flex-grow: 1;
 }
 
@@ -655,7 +655,7 @@ button {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.6rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.25rem;
 }
 
 .project-tags-v2 span {
