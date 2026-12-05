@@ -566,6 +566,8 @@ button {
   transition: var(--transition);
   display: flex;
   flex-direction: column;
+  /* Keep a single project card visually balanced and use the available viewport. */
+  min-height: calc(100vh - 16rem);
   box-shadow: 0 10px 30px rgba(0,0,0,0.3);
 }
 
@@ -729,6 +731,10 @@ button {
 }
 
 @media (max-width: 640px) {
+  .project-card-v2 {
+    min-height: 0;
+  }
+
   .project-grid {
     grid-template-columns: 1fr;
   }
